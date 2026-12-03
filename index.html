@@ -358,10 +358,16 @@
     <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="Project demo video">
       <button class="video-modal__close" type="button" aria-label="Close video" data-close>&times;</button>
       <div class="video-modal__frame">
-        <iframe id="videoFrame" title="Project demo video" src=""
+        <iframe id="videoFrame" title="Project demo video" src="about:blank"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
+      <a class="video-modal__external" id="videoExternal" href="#" target="_blank" rel="noopener noreferrer">
+        Watch on YouTube
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M7 17 17 7M9 7h8v8" />
+        </svg>
+      </a>
     </div>
   </div>
 
@@ -396,7 +402,7 @@
         tags: ['ASP.NET Core MVC', 'MSSQL', 'Bootstrap'],
         image: 'assets/ajocns.png',
         code: 'https://github.com/paiiDev/AJOCNS',
-        demo: '#'
+        demo: 'https://youtu.be/9nz74kt6S14'
       },
       {
         title: 'POS Management System',
@@ -412,7 +418,7 @@
         tags: ['ASP.NET Core Web API', 'EF Core', 'JWT'],
         image: 'assets/digital-wallet-api.png',
         code: 'https://github.com/paiiDev/DigitalWallet.API',
-        demo: '#'
+        demo: ''
       },
       {
         title: 'Blood Donation Management System',
@@ -420,7 +426,7 @@
         tags: ['ASP.NET Core MVC', 'EF Core', 'SQL Server'],
         image: 'assets/blood-donation.png',
         code: 'https://github.com/paiiDev/Blood-Donation-Management-System',
-        demo: '#'
+        demo: 'https://youtu.be/ViOcj39VAvg'
       }
     ];
     const codeIcon = '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.500 11.500 0 0 0 .5 12c0 5.080 3.290 9.390 7.860 10.910.58.1.79-.25.79-.56v-2c-3.200.7-3.880-1.360-3.880-1.360-.52-1.330-1.280-1.690-1.280-1.690-1.040-.71.08-.7.08-.7 1.150.08 1.760 1.190 1.760 1.190 1.030 1.760 2.700 1.250 3.360.96.1-.75.4-1.250.73-1.540-2.550-.29-5.240-1.280-5.240-5.690 0-1.260.45-2.280 1.190-3.090-.12-.29-.52-1.460.11-3.050 0 0 .97-.31 3.170 1.180a11 11 0 0 1 5.770 0c2.200-1.490 3.170-1.180 3.170-1.180.63 1.590.23 2.760.11 3.050.74.81 1.190 1.830 1.190 3.090 0 4.420-2.690 5.390-5.250 5.680.41.36.78 1.060.78 2.140v3.170c0 .31.21.67.8.56A11.500 11.500 0 0 0 23.500 12 11.500 11.500 0 0 0 12 .5Z"/></svg>';
@@ -430,10 +436,14 @@
     const toWatchUrl = url => { const id = youtubeId(url); return id ? `https://www.youtube.com/watch?v=${id}` : url; };
     const toEmbedUrl = url => { const id = youtubeId(url); return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : url; };
     projects.forEach(p => {
-      const videoId = youtubeId(p.demo);
+      const hasDemo = p.demo && p.demo !== '#';
+      const videoId = hasDemo ? youtubeId(p.demo) : '';
       const demoHref = videoId ? toWatchUrl(p.demo) : p.demo;
       const videoAttr = videoId ? ` data-video="${toEmbedUrl(p.demo)}"` : '';
       const demoClass = videoId ? ' link--demo' : '';
+      const demoLink = hasDemo
+        ? `<a class="link${demoClass}" href="${demoHref}"${videoAttr} target="_blank" rel="noopener noreferrer">${demoIcon}Live demo</a>`
+        : '';
       const shot = p.image
         ? `<div class="shot shot--img"><img src="${p.image}" alt="${p.title} preview" loading="lazy" decoding="async"></div>`
         : `<div class="shot" role="img" aria-label="${p.title} preview">
@@ -452,7 +462,7 @@
       <hr>
       <div class="links">
         <a class="link" href="${p.code}" target="_blank" rel="noopener noreferrer">${codeIcon}Code</a>
-        <a class="link${demoClass}" href="${demoHref}"${videoAttr} target="_blank" rel="noopener noreferrer">${demoIcon}Live demo</a>
+        ${demoLink}
       </div>
     </div>
   </article>`);
@@ -463,19 +473,23 @@
     const videoFrame = document.getElementById('videoFrame');
     let videoReturnFocus = null;
 
-    function openVideo(url) {
+    const videoExternal = document.getElementById('videoExternal');
+
+    function openVideo(url, watchUrl) {
       videoReturnFocus = document.activeElement;
       videoFrame.src = url;
+      videoExternal.href = watchUrl || url;
       videoModal.classList.add('is-open');
       videoModal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('video-modal-open');
+      videoModal.querySelector('.video-modal__close').focus();
     }
 
     function closeVideo() {
       videoModal.classList.remove('is-open');
       videoModal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('video-modal-open');
-      videoFrame.src = '';
+      videoFrame.src = 'about:blank';
       if (videoReturnFocus) videoReturnFocus.focus();
     }
 
@@ -483,7 +497,7 @@
       const link = e.target.closest('.link--demo');
       if (!link || !link.dataset.video) return;
       e.preventDefault();
-      openVideo(link.dataset.video);
+      openVideo(link.dataset.video, link.href);
     });
 
     videoModal.addEventListener('click', e => {
