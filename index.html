@@ -49,62 +49,79 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Ephesis&family=Homemade+Apple&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+Myanmar:wght@400;700&display=swap"
     rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/style.css">
-  <noscript>
-    <style>
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    </style>
-  </noscript>
   <link rel="icon" type="image/png" href="assets/icons/favicon-rounded.png">
 </head>
 
 <body>
 
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-code" viewBox="0 0 24 24">
+      <path
+        d="M12 .5A11.500 11.500 0 0 0 .5 12c0 5.080 3.290 9.390 7.860 10.910.58.1.79-.25.79-.56v-2c-3.200.7-3.880-1.360-3.880-1.360-.52-1.330-1.280-1.690-1.280-1.690-1.040-.71.08-.7.08-.7 1.150.08 1.760 1.190 1.760 1.190 1.030 1.760 2.700 1.250 3.360.96.1-.75.4-1.250.73-1.540-2.550-.29-5.240-1.280-5.240-5.690 0-1.260.45-2.280 1.190-3.090-.12-.29-.52-1.460.11-3.050 0 0 .97-.31 3.170 1.180a11 11 0 0 1 5.770 0c2.200-1.490 3.170-1.180 3.170-1.180.63 1.590.23 2.760.11 3.050.74.81 1.190 1.830 1.190 3.090 0 4.420-2.690 5.390-5.250 5.680.41.36.78 1.060.78 2.140v3.170c0 .31.21.67.8.56A11.500 11.500 0 0 0 23.500 12 11.500 11.500 0 0 0 12 .5Z" />
+    </symbol>
+    <symbol id="icon-demo" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 8.5 16 12l-6 3.5z" />
+    </symbol>
+  </svg>
+
   <header class="header">
     <nav class="nav" aria-label="Primary">
-      <a href="#home" class="active" aria-label="Home">
+      <a href="#home" class="active" aria-label="Home" title="Home" aria-current="location">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
           <polyline points="9 22 9 12 15 12 15 22" />
         </svg>
         <span>Home</span>
       </a>
-      <a href="#about" aria-label="About">
+      <a href="#about" aria-label="About" title="About">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
           <circle cx="12" cy="7" r="4" />
         </svg>
         <span>About</span>
       </a>
-      <a href="#skills" aria-label="Skills">
+      <a href="#skills" aria-label="Skills" title="Skills">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
         </svg>
         <span>Skills</span>
       </a>
-      <a href="#projects" aria-label="Projects">
+      <a href="#projects" aria-label="Projects" title="Projects">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path
             d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
         </svg>
         <span>Projects</span>
       </a>
-      <a href="#experiences" aria-label="Experiences">
+      <a href="#experiences" aria-label="Experiences" title="Experiences">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="8" r="6" />
           <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
         </svg>
         <span>Experiences</span>
       </a>
-      <a href="#contact" aria-label="Contact">
+      <a href="#contact" aria-label="Contact" title="Contact">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect width="20" height="16" x="2" y="4" rx="2" />
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         </svg>
         <span>Contact</span>
+      </a>
+      <a
+        class="nav-resume"
+        href="assets/pyaepaingkyaw_resume.pdf"
+        download="pyaepaingkyaw_resume.pdf"
+        aria-label="Download resume (PDF)"
+        title="Download resume (PDF)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+          <path d="M14 3v6h6M8 14h8M8 18h6" />
+        </svg>
+        <span>Resume</span>
       </a>
     </nav>
     <a class="gh" href="https://github.com/paiiDev" aria-label="paiiDev on GitHub">
@@ -125,6 +142,9 @@
           <img src="assets/portrait.png" alt="Pyae Paing Kyaw">
         </div>
         <div class="hero-copy">
+          <p class="hero-eyebrow">Full-Stack .NET Developer <span aria-hidden="true">·</span> Open to opportunities
+            <span aria-hidden="true">·</span> Myanmar
+          </p>
           <h1><span class="hello" id="hello" aria-hidden="true"></span>I’m <span class="name">Pyae Paing
               Kyaw</span></h1>
           <p>I specialize in ASP.NET Core, database design, and end-to-end web system architecture. I bridge technical
@@ -149,7 +169,7 @@
     <!-- ABOUT -->
     <section class="about" id="about">
       <div class="about-wrap">
-        <h2 class="sec-title reveal">About <em>me</em></h2>
+        <h2 class="sec-title reveal">About_<em>me</em></h2>
         <p class="lead reveal">I am a final year Computer Science student at Polytechnic University (PangLong) and I
           have
           experience in building RESTful APIs, MVC, scalable backend services, and creating user interfaces integrated
@@ -184,7 +204,26 @@
     <!-- SKILLS -->
     <section class="skills" id="skills">
       <h2 class="sec-title reveal">Skills</h2>
-      <div class="chips reveal" id="chips"></div>
+      <div class="chips reveal" id="chips">
+        <div class="chip"><i><img src="assets/icons/html5.svg" alt=""></i>HTML</div>
+        <div class="chip"><i><img src="assets/icons/css3.svg" alt=""></i>CSS</div>
+        <div class="chip"><i><img src="assets/icons/tailwind.svg" alt=""></i>Tailwind CSS</div>
+        <div class="chip"><i><img src="assets/icons/bootstrap.svg" alt=""></i>Bootstrap</div>
+        <div class="chip"><i><img src="assets/icons/figma.svg" alt=""></i>Figma</div>
+        <div class="chip"><i><img src="assets/icons/photoshop.svg" alt=""></i>Photoshop</div>
+        <span class="chip-row-break" aria-hidden="true"></span>
+        <div class="chip"><i><img src="assets/icons/javascript.svg" alt=""></i>JavaScript</div>
+        <div class="chip"><i><img src="assets/icons/jquery.svg" alt=""></i>JQuery</div>
+        <span class="chip-row-break" aria-hidden="true"></span>
+        <div class="chip"><i><img src="assets/icons/csharp.svg" alt=""></i>C#</div>
+        <div class="chip"><i><img src="assets/icons/dotnet.svg" alt=""></i>.Net</div>
+        <div class="chip"><i><img src="assets/icons/postman.svg" alt=""></i>Postman</div>
+        <div class="chip"><i><img src="assets/icons/mysql.svg" alt=""></i>MySQL</div>
+        <div class="chip"><i><img src="assets/icons/nuget.svg" alt=""></i>Nuget</div>
+        <span class="chip-row-break" aria-hidden="true"></span>
+        <div class="chip"><i><img src="assets/icons/git.svg" alt=""></i>Git</div>
+        <div class="chip"><i><img src="assets/icons/github.svg" alt=""></i>Github</div>
+      </div>
     </section>
 
     <hr class="rule">
@@ -192,7 +231,125 @@
     <!-- PROJECTS -->
     <section class="projects" id="projects">
       <h2 class="sec-title reveal">Featured Projects</h2>
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid">
+        <article class="card reveal">
+          <div class="shot shot--img"><img src="assets/ajocns.png" alt="AJOCNS preview" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h3>AJOCNS</h3>
+            <div class="card-story">
+              <p class="card-meta">Team Leader &amp; Lead Developer · Academic and career platform</p>
+              <p><strong>Problem:</strong> Students, alumni and employers had no shared place to post opportunities,
+                apply and manage account approvals.</p>
+              <p><strong>Outcome:</strong> Role-driven job posts, applications and approval flows in one portal.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">ASP.NET Core MVC</span>
+              <span class="tag">MSSQL</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+            <hr>
+            <div class="links">
+              <a class="link" href="https://github.com/paiiDev/AJOCNS" target="_blank" rel="noopener noreferrer"><svg
+                  class="fill" aria-hidden="true">
+                  <use href="#icon-code"></use>
+                </svg>Code</a>
+              <a class="link link--demo" href="https://www.youtube.com/watch?v=9nz74kt6S14"
+                data-video="https://www.youtube.com/embed/9nz74kt6S14?autoplay=1&amp;rel=0" target="_blank"
+                rel="noopener noreferrer"><svg aria-hidden="true">
+                  <use href="#icon-demo"></use>
+                </svg>Live demo</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="shot shot--img"><img src="assets/paii-pos.png" alt="POS Management System preview" loading="lazy"
+              decoding="async"></div>
+          <div class="card-body">
+            <h3>POS Management System</h3>
+            <div class="card-story">
+              <p class="card-meta">Full-stack build · Point of Sale for small businesses</p>
+              <p><strong>Problem:</strong> Small businesses needed one place to handle sales, stock and staff
+                permissions.</p>
+              <p><strong>Outcome:</strong> Role-based access control and an N-layered architecture for day-to-day
+                operations.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">ASP.NET Core MVC</span>
+              <span class="tag">EF Core</span>
+              <span class="tag">SQL Server</span>
+            </div>
+            <hr>
+            <div class="links">
+              <a class="link" href="https://github.com/paiiDev/POS-Management-System" target="_blank"
+                rel="noopener noreferrer"><svg class="fill" aria-hidden="true">
+                  <use href="#icon-code"></use>
+                </svg>Code</a>
+              <a class="link link--demo" href="https://www.youtube.com/watch?v=qM4WIsWfDzM"
+                data-video="https://www.youtube.com/embed/qM4WIsWfDzM?autoplay=1&amp;rel=0" target="_blank"
+                rel="noopener noreferrer"><svg aria-hidden="true">
+                  <use href="#icon-demo"></use>
+                </svg>Live demo</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="shot shot--img"><img src="assets/digital-wallet-api.png" alt="Digital Wallet API preview"
+              loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <h3>Digital Wallet API</h3>
+            <div class="card-story">
+              <p class="card-meta">API design &amp; security · REST API</p>
+              <p><strong>Problem:</strong> Digital wallets need reliable peer-to-peer transfers without inconsistent
+                balances.</p>
+              <p><strong>Outcome:</strong> ACID transactions, JWT authentication and paginated, filterable transaction
+                history.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">ASP.NET Core Web API</span>
+              <span class="tag">EF Core</span>
+              <span class="tag">JWT</span>
+            </div>
+            <hr>
+            <div class="links">
+              <a class="link" href="https://github.com/paiiDev/DigitalWallet.API" target="_blank"
+                rel="noopener noreferrer"><svg class="fill" aria-hidden="true">
+                  <use href="#icon-code"></use>
+                </svg>Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="shot shot--img"><img src="assets/blood-donation.png"
+              alt="Blood Donation Management System preview" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <h3>Blood Donation Management System</h3>
+            <div class="card-story">
+              <p class="card-meta">Full-stack build · Donor and blood-bank coordination</p>
+              <p><strong>Problem:</strong> Donors, recipients and blood banks lacked a coordinated way to manage
+                donation requests.</p>
+              <p><strong>Outcome:</strong> A single platform built on a clean N-layered .NET architecture.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">ASP.NET Core MVC</span>
+              <span class="tag">EF Core</span>
+              <span class="tag">SQL Server</span>
+            </div>
+            <hr>
+            <div class="links">
+              <a class="link" href="https://github.com/paiiDev/Blood-Donation-Management-System" target="_blank"
+                rel="noopener noreferrer"><svg class="fill" aria-hidden="true">
+                  <use href="#icon-code"></use>
+                </svg>Code</a>
+              <a class="link link--demo" href="https://www.youtube.com/watch?v=ViOcj39VAvg"
+                data-video="https://www.youtube.com/embed/ViOcj39VAvg?autoplay=1&amp;rel=0" target="_blank"
+                rel="noopener noreferrer"><svg aria-hidden="true">
+                  <use href="#icon-demo"></use>
+                </svg>Live demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <hr class="rule">
@@ -344,7 +501,7 @@
     <section class="contact" id="contact">
       <h2 class="sec-title reveal">Contact</h2>
       <div class="stage reveal">
-        <a class="info i-mail" href="mailto:pyaepaikyaw@gmail.com">
+        <a class="info i-mail" href="mailto:pyaepaikyaw@gmail.com?subject=Portfolio%20inquiry">
           <span class="ico"><svg viewBox="0 0 24 24" fill="#001E36" aria-hidden="true">
               <path
                 d="M3 5h18a1 1 0 0 1 1 1v.5l-10 6.5L2 6.500V6a1 1 0 0 1 1-1Zm19 3.800V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.800l10 6.500 10-6.500Z" />
@@ -367,6 +524,8 @@
         </div>
         <div class="script">Let's work together</div>
       </div>
+      <p class="contact-note reveal">Open to internship, freelance and full-time opportunities. Prefer email or
+        Telegram for a quick reply.</p>
 
       <div class="other reveal">
         <h3>Other ways to reach me</h3>
@@ -411,101 +570,7 @@
   </div>
 
   <script>
-    // ----- Skills -----
-    const skills = [
-      ['HTML', 'html5'], ['CSS', 'css3'], ['Tailwind CSS', 'tailwind'], ['Bootstrap', 'bootstrap'], ['Figma', 'figma'], ['Photoshop', 'photoshop'],
-      ['JavaScript', 'javascript'], ['JQuery', 'jquery'],
-      ['C#', 'csharp'], ['.Net', 'dotnet'], ['Postman', 'postman'], ['MySQL', 'mysql'], ['Nuget', 'nuget'],
-      ['Git', 'git'], ['Github', 'github']
-    ];
-    const breaks = new Set(['Photoshop', 'JQuery', 'Nuget']);
-    const chips = document.getElementById('chips');
-    skills.forEach(([name, icon]) => {
-      const d = document.createElement('div');
-      d.className = 'chip';
-      const i = document.createElement('i');
-      const img = document.createElement('img');
-      img.src = `assets/icons/${icon}.svg`;
-      img.alt = '';
-      i.append(img);
-      d.append(i, document.createTextNode(name));
-      chips.append(d);
-      if (breaks.has(name)) { const b = document.createElement('span'); b.className = 'chip-row-break'; chips.append(b); }
-    });
-
-    // ----- Projects -----
-    const projects = [
-      {
-        title: 'AJOCNS',
-        desc: 'A role-driven academic and career platform connecting students, mentors, external partners and administrators around job posts, applications and account approval flows.',
-        tags: ['ASP.NET Core MVC', 'MSSQL', 'Bootstrap'],
-        image: 'assets/ajocns.png',
-        code: 'https://github.com/paiiDev/AJOCNS',
-        demo: 'https://youtu.be/9nz74kt6S14'
-      },
-      {
-        title: 'POS Management System',
-        desc: 'A full-stack Point of Sale web application for small businesses — streamlining sales, inventory management and user administration with role-based access control and a clean N-layered architecture.',
-        tags: ['ASP.NET Core MVC', 'EF Core', 'SQL Server'],
-        image: 'assets/paii-pos.png',
-        code: 'https://github.com/paiiDev/POS-Management-System',
-        demo: 'https://www.youtube.com/embed/qM4WIsWfDzM?si=govdkiSIecDo8u1z'
-      },
-      {
-        title: 'Digital Wallet API',
-        desc: 'A secure ASP.NET Core REST API for digital wallets — peer-to-peer transfers with ACID database transactions, JWT authentication and paginated, filterable transaction history.',
-        tags: ['ASP.NET Core Web API', 'EF Core', 'JWT'],
-        image: 'assets/digital-wallet-api.png',
-        code: 'https://github.com/paiiDev/DigitalWallet.API',
-        demo: ''
-      },
-      {
-        title: 'Blood Donation Management System',
-        desc: 'A blood donation management platform connecting donors, recipients and blood banks — built on a clean N-layered .NET architecture.',
-        tags: ['ASP.NET Core MVC', 'EF Core', 'SQL Server'],
-        image: 'assets/blood-donation.png',
-        code: 'https://github.com/paiiDev/Blood-Donation-Management-System',
-        demo: 'https://youtu.be/ViOcj39VAvg'
-      }
-    ];
-    const codeIcon = '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.500 11.500 0 0 0 .5 12c0 5.080 3.290 9.390 7.860 10.910.58.1.79-.25.79-.56v-2c-3.200.7-3.880-1.360-3.880-1.360-.52-1.330-1.280-1.690-1.280-1.690-1.040-.71.08-.7.08-.7 1.150.08 1.760 1.190 1.760 1.190 1.030 1.760 2.700 1.250 3.360.96.1-.75.4-1.250.73-1.540-2.550-.29-5.240-1.280-5.240-5.690 0-1.260.45-2.280 1.190-3.090-.12-.29-.52-1.460.11-3.050 0 0 .97-.31 3.170 1.180a11 11 0 0 1 5.770 0c2.200-1.490 3.170-1.180 3.170-1.180.63 1.590.23 2.760.11 3.050.74.81 1.190 1.830 1.190 3.090 0 4.420-2.690 5.390-5.250 5.680.41.36.78 1.060.78 2.140v3.170c0 .31.21.67.8.56A11.500 11.500 0 0 0 23.500 12 11.500 11.500 0 0 0 12 .5Z"/></svg>';
-    const demoIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v7a3 3 0 0 0 3 3h11m0 0-4-4m4 4-4 4"/></svg>';
     const grid = document.getElementById('grid');
-    const youtubeId = url => (url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
-    const toWatchUrl = url => { const id = youtubeId(url); return id ? `https://www.youtube.com/watch?v=${id}` : url; };
-    const toEmbedUrl = url => { const id = youtubeId(url); return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : url; };
-    projects.forEach(p => {
-      const hasDemo = p.demo && p.demo !== '#';
-      const videoId = hasDemo ? youtubeId(p.demo) : '';
-      const demoHref = videoId ? toWatchUrl(p.demo) : p.demo;
-      const videoAttr = videoId ? ` data-video="${toEmbedUrl(p.demo)}"` : '';
-      const demoClass = videoId ? ' link--demo' : '';
-      const demoLink = hasDemo
-        ? `<a class="link${demoClass}" href="${demoHref}"${videoAttr} target="_blank" rel="noopener noreferrer">${demoIcon}Live demo</a>`
-        : '';
-      const shot = p.image
-        ? `<div class="shot shot--img"><img src="${p.image}" alt="${p.title} preview" loading="lazy" decoding="async"></div>`
-        : `<div class="shot" role="img" aria-label="${p.title} preview">
-      <div class="bar"><b>PUPL AJOCNS</b><span>Home</span><span>Opportunities</span><span>Career Events</span><span>Network</span><span>About us</span></div>
-      <div class="pill">Alumni Job Opportunities</div>
-      <h4>ချိတ်ဆက်<span>ရှာဖွေ</span>တိုးတက်</h4>
-      <div class="tile t1"></div><div class="tile t2"></div><div class="tile t3"></div><div class="dot"></div>
-    </div>`;
-      grid.insertAdjacentHTML('beforeend', `
-  <article class="card reveal">
-    ${shot}
-    <div class="card-body">
-      <h3>${p.title}</h3>
-      <p>${p.desc}</p>
-      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-      <hr>
-      <div class="links">
-        <a class="link" href="${p.code}" target="_blank" rel="noopener noreferrer">${codeIcon}Code</a>
-        ${demoLink}
-      </div>
-    </div>
-  </article>`);
-    });
 
     // ----- Project demo video lightbox -----
     const videoModal = document.getElementById('videoModal');
@@ -548,12 +613,17 @@
     });
 
     // ----- Nav active state -----
-    const links = [...document.querySelectorAll('.nav a')];
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
     const secs = links.map(a => document.querySelector(a.getAttribute('href')));
     const io = new IntersectionObserver(es => {
       es.forEach(e => {
         if (e.isIntersecting) {
-          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+          links.forEach(l => {
+            const isActive = l.getAttribute('href') === '#' + e.target.id;
+            l.classList.toggle('active', isActive);
+            if (isActive) l.setAttribute('aria-current', 'location');
+            else l.removeAttribute('aria-current');
+          });
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
@@ -568,7 +638,7 @@
     function measureOrbit() {
       orbit = null;
       photoEl.style.transform = '';
-      if (window.matchMedia('(max-width:820px)').matches) return;
+      if (window.matchMedia('(max-width:900px)').matches) return;
       const c = circleEl.getBoundingClientRect();
       const p = photoEl.getBoundingClientRect();
       if (!c.width || !p.width) return;
